@@ -1,7 +1,7 @@
-import { useState } from "react"
-import { User, Mail, Briefcase, MapPin, Save, Camera, Trash2 } from "lucide-react"
+import { useState } from "react";
+import { User, Mail, Briefcase, MapPin, Save, Camera, Trash2 } from "lucide-react";
 
-const Profile = ({ darkMode }) => {
+const Profile = () => {
   const [profile, setProfile] = useState({
     name: "John Doe",
     email: "john.doe@example.com",
@@ -12,40 +12,40 @@ const Profile = ({ darkMode }) => {
     experience: "5 years",
     targetRole: "Senior Software Engineer",
     skills: ["React", "JavaScript", "Node.js", "TypeScript", "CSS", "HTML"],
-  })
+  });
 
-  const [newSkill, setNewSkill] = useState("")
+  const [newSkill, setNewSkill] = useState("");
 
   const handleChange = (e) => {
-    const { name, value } = e.target
+    const { name, value } = e.target;
     setProfile((prev) => ({
       ...prev,
       [name]: value,
-    }))
-  }
+    }));
+  };
 
   const addSkill = () => {
     if (newSkill.trim() && !profile.skills.includes(newSkill.trim())) {
       setProfile((prev) => ({
         ...prev,
         skills: [...prev.skills, newSkill.trim()],
-      }))
-      setNewSkill("")
+      }));
+      setNewSkill("");
     }
-  }
+  };
 
   const removeSkill = (skillToRemove) => {
     setProfile((prev) => ({
       ...prev,
       skills: prev.skills.filter((skill) => skill !== skillToRemove),
-    }))
-  }
+    }));
+  };
 
   const handleSubmit = (e) => {
-    e.preventDefault()
+    e.preventDefault();
     // Here you would typically save the profile data to your backend
-    alert("Profile updated successfully!")
-  }
+    alert("Profile updated successfully!");
+  };
 
   return (
     <div className="profile-container">
@@ -81,7 +81,14 @@ const Profile = ({ darkMode }) => {
               <User size={16} />
               <span>Full Name</span>
             </label>
-            <input type="text" id="name" name="name" value={profile.name} onChange={handleChange} required />
+            <input
+              type="text"
+              id="name"
+              name="name"
+              value={profile.name}
+              onChange={handleChange}
+              required
+            />
           </div>
 
           <div className="form-group">
@@ -89,7 +96,14 @@ const Profile = ({ darkMode }) => {
               <Mail size={16} />
               <span>Email Address</span>
             </label>
-            <input type="email" id="email" name="email" value={profile.email} onChange={handleChange} required />
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value={profile.email}
+              onChange={handleChange}
+              required
+            />
           </div>
 
           <div className="form-group">
@@ -105,7 +119,13 @@ const Profile = ({ darkMode }) => {
               <MapPin size={16} />
               <span>Location</span>
             </label>
-            <input type="text" id="location" name="location" value={profile.location} onChange={handleChange} />
+            <input
+              type="text"
+              id="location"
+              name="location"
+              value={profile.location}
+              onChange={handleChange}
+            />
           </div>
         </div>
 
@@ -114,17 +134,35 @@ const Profile = ({ darkMode }) => {
 
           <div className="form-group">
             <label htmlFor="about">About Me</label>
-            <textarea id="about" name="about" value={profile.about} onChange={handleChange} rows="4"></textarea>
+            <textarea
+              id="about"
+              name="about"
+              value={profile.about}
+              onChange={handleChange}
+              rows="4"
+            ></textarea>
           </div>
 
           <div className="form-group">
             <label htmlFor="experience">Years of Experience</label>
-            <input type="text" id="experience" name="experience" value={profile.experience} onChange={handleChange} />
+            <input
+              type="text"
+              id="experience"
+              name="experience"
+              value={profile.experience}
+              onChange={handleChange}
+            />
           </div>
 
           <div className="form-group">
             <label htmlFor="targetRole">Target Role</label>
-            <input type="text" id="targetRole" name="targetRole" value={profile.targetRole} onChange={handleChange} />
+            <input
+              type="text"
+              id="targetRole"
+              name="targetRole"
+              value={profile.targetRole}
+              onChange={handleChange}
+            />
           </div>
         </div>
 
@@ -164,7 +202,7 @@ const Profile = ({ darkMode }) => {
         </div>
       </form>
     </div>
-  )
-}
+  );
+};
 
-export default Profile
+export default Profile;

@@ -242,7 +242,7 @@
 }
 
 .profile-footer {
-  padding: 1rem 1.5rem ;
+  padding: 1rem 1.5rem;
   border-top: 1px solid var(--border);
 }
 
@@ -286,7 +286,9 @@
   border-radius: var(--radius);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   border: 1px solid var(--border);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .category-selector:hover {
@@ -945,7 +947,7 @@
 }
 
 .next-button.submit-button:hover {
-  background: linear-gradient(135deg,#08945e, #07c689);
+  background: linear-gradient(135deg, #08945e, #07c689);
   box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
   transform: translateY(-2px);
 }
@@ -1059,7 +1061,9 @@
   padding: 1.5rem;
   width: 90%;
   max-width: 500px;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
   position: relative;
 }
 
@@ -1132,7 +1136,7 @@
 
 .modal-submit {
   padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #00FA9A, #3ae4a3);
+  background: linear-gradient(135deg, #00fa9a, #3ae4a3);
   border: none;
   border-radius: 6px;
   color: white;
@@ -1145,7 +1149,7 @@
 }
 
 .modal-submit:hover {
-  background: linear-gradient(135deg, #00FA9A, #3ae4a3);
+  background: linear-gradient(135deg, #00fa9a, #3ae4a3);
   transform: translateY(-1px);
 }
 

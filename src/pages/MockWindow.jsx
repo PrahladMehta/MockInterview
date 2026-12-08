@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from "react";
-import { getMockQuestion,createMockResult } from "../api/mock";
+import { getMockQuestion, createMockResult } from "../api/mock";
 import "./MockWindow.css";
 import {
   Mic,
@@ -20,7 +20,7 @@ import {
   Calendar,
   Send,
   X,
-  AlertCircle
+  AlertCircle,
 } from "lucide-react";
 
 const MockInterview = () => {
@@ -193,7 +193,7 @@ const MockInterview = () => {
 
   const handleSubmit = async () => {
     setIsSubmitting(true);
-    
+
     const finalResponse = [
       ...answers,
       {
@@ -202,20 +202,19 @@ const MockInterview = () => {
       },
     ];
 
-    createMockResult({finalResponse,role:selectedRole,yearsOfExperience:selectedExperience}).then((data)=>{
-      console.log(data);
-        
-    setIsSubmitting(false);
-    setShowConfirmModal(false);
-    endInterview();
-    }).catch((error)=>{
-      setIsSubmitting(false);
-      console.log(error);
-      alert("Something went wrong");
-    })
-    
+    createMockResult({ finalResponse, role: selectedRole, yearsOfExperience: selectedExperience })
+      .then((data) => {
+        console.log(data);
 
-  
+        setIsSubmitting(false);
+        setShowConfirmModal(false);
+        endInterview();
+      })
+      .catch((error) => {
+        setIsSubmitting(false);
+        console.log(error);
+        alert("Something went wrong");
+      });
   };
 
   const nextQuestion = () => {
@@ -225,14 +224,14 @@ const MockInterview = () => {
       setShowConfirmModal(true);
       return;
     }
-  
-      setAnswers((prev) => [
-        ...prev,
-        {
-          question: getCurrentQuestion(),
-          answer: transcript||" ",
-        },
-      ]);
+
+    setAnswers((prev) => [
+      ...prev,
+      {
+        question: getCurrentQuestion(),
+        answer: transcript || " ",
+      },
+    ]);
 
     setShowAnimation(true);
     startTimer();
@@ -243,7 +242,7 @@ const MockInterview = () => {
       setShowAnimation(false);
       const nextQuestionIndex = currentQuestion + 1;
       setCurrentQuestion(nextQuestionIndex);
-     
+
       speakText(selectedInterviewQuestion[nextQuestionIndex]);
     }, 500);
   };
@@ -272,7 +271,9 @@ const MockInterview = () => {
     setFeedback(
       "Thank you for completing the interview! Here are your responses above. You can review them or start a new interview."
     );
-    speakText("Thank you for completing the interview! You can review your responses or start a new interview.");
+    speakText(
+      "Thank you for completing the interview! You can review your responses or start a new interview."
+    );
   };
 
   const repeatQuestion = () => {
@@ -281,7 +282,10 @@ const MockInterview = () => {
 
   const downloadResponses = () => {
     const content = answers
-      .map((item, index) => `Question ${index + 1}: ${item.question}\n\nYour Answer: ${item.answer}\n\n---\n\n`)
+      .map(
+        (item, index) =>
+          `Question ${index + 1}: ${item.question}\n\nYour Answer: ${item.answer}\n\n---\n\n`
+      )
       .join("");
 
     const blob = new Blob([content], { type: "text/plain" });
@@ -335,7 +339,7 @@ const MockInterview = () => {
       if (recognitionRef.current) {
         try {
           recognitionRef.current.stop();
-        } catch (e) {
+        } catch {
           console.log("Recognition already stopped");
         }
       }
@@ -372,8 +376,8 @@ const MockInterview = () => {
               <button className="modal-cancel" onClick={() => setShowConfirmModal(false)}>
                 Cancel
               </button>
-              <button 
-                className={`modal-submit ${isSubmitting ? 'submitting' : ''}`} 
+              <button
+                className={`modal-submit ${isSubmitting ? "submitting" : ""}`}
                 onClick={handleSubmit}
                 disabled={isSubmitting}
               >
@@ -430,7 +434,9 @@ const MockInterview = () => {
               <div className="category-description">
                 <div className="category-icon">{getCategoryIcon(selectedCategory)}</div>
                 <div className="category-text">
-                  <h4>{selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)} Interview</h4>
+                  <h4>
+                    {selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)} Interview
+                  </h4>
                   <p>
                     {selectedCategory === "general" &&
                       "Standard interview questions to assess your background, goals, and fit for the role."}
@@ -506,16 +512,21 @@ const MockInterview = () => {
                 {selectedRole && selectedExperience && (
                   <div className="summary-content">
                     <p>
-                      You've selected a <strong>{selectedRole}</strong> role with <strong>{selectedExperience}</strong>{" "}
-                      of experience.
+                      You've selected a <strong>{selectedRole}</strong> role with{" "}
+                      <strong>{selectedExperience}</strong> of experience.
                     </p>
-                    <p className="summary-note">Your interview questions will be tailored to this experience level.</p>
+                    <p className="summary-note">
+                      Your interview questions will be tailored to this experience level.
+                    </p>
                   </div>
                 )}
               </div>
 
               <div className="selection-actions">
-                <button className="secondary-button" onClick={() => setShowRoleExperienceSelection(false)}>
+                <button
+                  className="secondary-button"
+                  onClick={() => setShowRoleExperienceSelection(false)}
+                >
                   <ChevronRight className="rotate-180" size={20} />
                   <span>Back</span>
                 </button>
@@ -628,14 +639,19 @@ const MockInterview = () => {
               <div className="transcript-box">
                 {transcript || (
                   <span className="placeholder-text">
-                    {isListening ? "Listening to your response..." : "Click 'Start Recording' to begin your answer"}
+                    {isListening
+                      ? "Listening to your response..."
+                      : "Click 'Start Recording' to begin your answer"}
                   </span>
                 )}
               </div>
             </div>
 
             <div className="controls">
-              <button className={`record-button ${isListening ? "recording" : ""}`} onClick={toggleListening}>
+              <button
+                className={`record-button ${isListening ? "recording" : ""}`}
+                onClick={toggleListening}
+              >
                 {isListening ? (
                   <>
                     <MicOff size={18} />
@@ -649,8 +665,8 @@ const MockInterview = () => {
                 )}
               </button>
 
-              <button 
-                className={`next-button ${isLastQuestion ? "submit-button" : ""}`} 
+              <button
+                className={`next-button ${isLastQuestion ? "submit-button" : ""}`}
                 onClick={nextQuestion}
               >
                 {isLastQuestion ? (

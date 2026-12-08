@@ -1,9 +1,8 @@
-import { useState } from "react"
-import { BarChart2, Calendar, Award, TrendingUp, Filter, Download } from "lucide-react"
+import { useState } from "react";
+import { BarChart2, Calendar, Award, TrendingUp, Filter, Download } from "lucide-react";
 
-const Dashboard = ({ darkMode }) => {
-  const [selectedTimeframe, setSelectedTimeframe] = useState("all")
-  const [selectedCategory, setSelectedCategory] = useState("all")
+const Dashboard = () => {
+  const [selectedCategory, setSelectedCategory] = useState("all");
 
   // Sample interview data
   const interviewData = [
@@ -47,21 +46,21 @@ const Dashboard = ({ darkMode }) => {
       duration: "19 min",
       questions: 5,
     },
-  ]
+  ];
 
   // Calculate average score
   const averageScore = Math.round(
-    interviewData.reduce((sum, interview) => sum + interview.score, 0) / interviewData.length,
-  )
+    interviewData.reduce((sum, interview) => sum + interview.score, 0) / interviewData.length
+  );
 
   // Get highest score
-  const highestScore = Math.max(...interviewData.map((interview) => interview.score))
+  const highestScore = Math.max(...interviewData.map((interview) => interview.score));
 
-  // Filter interviews based on selected timeframe and category
+  // Filter interviews by category
   const filteredInterviews = interviewData.filter((interview) => {
-    const categoryMatch = selectedCategory === "all" || interview.category === selectedCategory
-    return categoryMatch
-  })
+    const categoryMatch = selectedCategory === "all" || interview.category === selectedCategory;
+    return categoryMatch;
+  });
 
   return (
     <div className="dashboard-container">
@@ -214,7 +213,7 @@ const Dashboard = ({ darkMode }) => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Dashboard
+export default Dashboard;

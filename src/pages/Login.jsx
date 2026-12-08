@@ -1,38 +1,39 @@
-import { useState } from "react"
-import { Link,useNavigate } from "react-router-dom"
-import { Mail, Lock, LogIn, User, ArrowRight } from "lucide-react"
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Mail, Lock, LogIn, User, ArrowRight } from "lucide-react";
 import { logInApi } from "../api/auth";
 
 const Login = () => {
-
-  const Navigate=useNavigate();
+  const Navigate = useNavigate();
   const [loginData, setLoginData] = useState({
     email: "",
     password: "",
     rememberMe: false,
-  })
+  });
 
   const handleChange = (e) => {
-    const { name, value, type, checked } = e.target
+    const { name, value, type, checked } = e.target;
     setLoginData((prev) => ({
       ...prev,
       [name]: type === "checkbox" ? checked : value,
-    }))
-  }
+    }));
+  };
 
   const handleSubmit = (e) => {
-    e.preventDefault()
-    if(loginData.email.length===0||loginData.password.length===0){
-           return ;
+    e.preventDefault();
+    if (loginData.email.length === 0 || loginData.password.length === 0) {
+      return;
     }
-    logInApi(loginData).then((data)=>{
-      console.log(data.data.data);
-      localStorage.setItem("mock_interview_token",data.data.data.token);
-    Navigate("/");
-    }).catch((error)=>{
-      console.log(error);
-    });
-  }
+    logInApi(loginData)
+      .then((data) => {
+        console.log(data.data.data);
+        localStorage.setItem("mock_interview_token", data.data.data.token);
+        Navigate("/");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
 
   return (
     <div className="auth-container">
@@ -197,7 +198,7 @@ const Login = () => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Login
+export default Login;

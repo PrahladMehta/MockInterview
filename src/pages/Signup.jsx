@@ -1,77 +1,76 @@
-"use client"
-
-import { useState } from "react"
-import { Link } from "react-router-dom"
-import { Mail, Lock, User, ArrowRight, CheckCircle } from "lucide-react"
-import { useNavigate} from "react-router-dom"
-import { signUp } from "../api/auth"
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Mail, Lock, User, ArrowRight, CheckCircle } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { signUp } from "../api/auth";
 
 const Signup = () => {
-  const Navigate=useNavigate();
+  const Navigate = useNavigate();
   const [signupData, setSignupData] = useState({
     name: "",
     email: "",
     password: "",
     confirmPassword: "",
     agreeTerms: false,
-  })
+  });
 
   const [passwordStrength, setPasswordStrength] = useState({
     score: 0,
     message: "Password strength",
-  })
+  });
 
   const handleChange = (e) => {
-    const { name, value, type, checked } = e.target
+    const { name, value, type, checked } = e.target;
     setSignupData((prev) => ({
       ...prev,
       [name]: type === "checkbox" ? checked : value,
-    }))
+    }));
 
     if (name === "password") {
-      checkPasswordStrength(value)
+      checkPasswordStrength(value);
     }
-  }
+  };
 
   const checkPasswordStrength = (password) => {
-    let score = 0
-    let message = "Weak password"
+    let score = 0;
+    let message = "Weak password";
 
-    if (password.length >= 8) score += 1
-    if (/[A-Z]/.test(password)) score += 1
-    if (/[0-9]/.test(password)) score += 1
-    if (/[^A-Za-z0-9]/.test(password)) score += 1
+    if (password.length >= 8) score += 1;
+    if (/[A-Z]/.test(password)) score += 1;
+    if (/[0-9]/.test(password)) score += 1;
+    if (/[^A-Za-z0-9]/.test(password)) score += 1;
 
-    if (score === 4) message = "Strong password"
-    else if (score === 3) message = "Good password"
-    else if (score === 2) message = "Fair password"
+    if (score === 4) message = "Strong password";
+    else if (score === 3) message = "Good password";
+    else if (score === 2) message = "Fair password";
 
-    setPasswordStrength({ score, message })
-  }
+    setPasswordStrength({ score, message });
+  };
 
   const handleSubmit = (e) => {
-    e.preventDefault()
+    e.preventDefault();
 
     if (signupData.password !== signupData.confirmPassword) {
-      alert("Passwords don't match!")
-      return
+      alert("Passwords don't match!");
+      return;
     }
 
-    signUp(signupData).then((data)=>{
-      // localStorage.setItem("token_mock_interview",data.data.data.token);
-      console.log(data);
+    signUp(signupData)
+      .then((data) => {
+        // localStorage.setItem("token_mock_interview",data.data.data.token);
+        console.log(data);
 
-      if(data.data.success){
+        if (data.data.success) {
           Navigate("/login");
-      }
-    
-    }).catch((error)=>console.log(error));
+        }
+      })
+      .catch((error) => console.log(error));
 
     // Here you would typically handle user registration
-    console.log("Signup attempt with:", signupData)
+    console.log("Signup attempt with:", signupData);
     // For now, just redirect to home page
     // window.location.href = "/"
-  }
+  };
 
   return (
     <div className="auth-container">
@@ -331,7 +330,7 @@ const Signup = () => {
         </ul>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Signup
+export default Signup;
