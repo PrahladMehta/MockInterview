@@ -1,20 +1,6 @@
-import axios from "../util";
+import api from "./client";
 
-export const getMockQuestion = async (data) => {
-  const token = localStorage.getItem("mock_interview_token");
-  return axios.post("/questions/generate", data, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
-};
+// Superseded by the interview session API; kept until the interview page moves over.
+export const getMockQuestion = (data) => api.post("/questions/generate", data);
 
-export const createMockResult = async (data) => {
-  const token = localStorage.getItem("mock_interview_token");
-
-  return axios.post("/mock-results", data, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
-};
+export const createMockResult = (data) => api.post("/mock-results", data);

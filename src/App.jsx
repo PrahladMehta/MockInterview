@@ -1,27 +1,48 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
 import "./App.css";
+import "./styles/layout.css";
+import { AuthProvider } from "./context/AuthProvider";
+import Layout from "./components/Layout";
+import ProtectedRoute from "./components/ProtectedRoute";
+import PublicOnlyRoute from "./components/PublicOnlyRoute";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
-
-import Header from "./components/Header";
+import MockWindow from "./pages/MockWindow";
+import Dashboard from "./pages/Dashboard";
+import Profile from "./pages/Profile";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
-    <Router>
-      <div className={`app-container `}>
-        <div className="background-shapes">
-          <div className="shape shape-1"></div>
-          <div className="shape shape-2"></div>
-          <div className="shape shape-3"></div>
-        </div>
+    <AuthProvider>
+      <BrowserRouter>
+        <div className="app-container">
+          <div className="background-shapes" aria-hidden="true">
+            <div className="shape shape-1"></div>
+            <div className="shape shape-2"></div>
+            <div className="shape shape-3"></div>
+          </div>
 
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
-          <Route path="*" element={<Header></Header>} />
-        </Routes>
-      </div>
-    </Router>
+          <Routes>
+            <Route element={<PublicOnlyRoute />}>
+              <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<Signup />} />
+            </Route>
+
+            <Route element={<Layout />}>
+              <Route element={<ProtectedRoute />}>
+                <Route index element={<MockWindow />} />
+                <Route path="dashboard" element={<Dashboard />} />
+                <Route path="profile" element={<Profile />} />
+              </Route>
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+        </div>
+        <Toaster position="top-right" toastOptions={{ className: "app-toast", duration: 4000 }} />
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 

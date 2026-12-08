@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Mail, Lock, User, ArrowRight, CheckCircle } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-import { signUp } from "../api/auth";
+import toast from "react-hot-toast";
+import { useAuth } from "../context/useAuth";
+import { getErrorMessage } from "../api/client";
 
 const Signup = () => {
-  const Navigate = useNavigate();
+  const { register } = useAuth();
   const [signupData, setSignupData] = useState({
     name: "",
     email: "",
@@ -47,29 +48,22 @@ const Signup = () => {
     setPasswordStrength({ score, message });
   };
 
-  const handleSubmit = (e) => {
+  // Signing up also signs the user in; PublicOnlyRoute then redirects home
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (signupData.password !== signupData.confirmPassword) {
-      alert("Passwords don't match!");
+      toast.error("Passwords don't match");
       return;
     }
 
-    signUp(signupData)
-      .then((data) => {
-        // localStorage.setItem("token_mock_interview",data.data.data.token);
-        console.log(data);
-
-        if (data.data.success) {
-          Navigate("/login");
-        }
-      })
-      .catch((error) => console.log(error));
-
-    // Here you would typically handle user registration
-    console.log("Signup attempt with:", signupData);
-    // For now, just redirect to home page
-    // window.location.href = "/"
+    try {
+      const { name, email, password } = signupData;
+      await register({ name, email, password });
+      toast.success("Account created. Check your email to verify your address.");
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    }
   };
 
   return (

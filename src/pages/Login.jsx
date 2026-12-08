@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Mail, Lock, LogIn, User, ArrowRight } from "lucide-react";
-import { logInApi } from "../api/auth";
+import toast from "react-hot-toast";
+import { useAuth } from "../context/useAuth";
+import { getErrorMessage } from "../api/client";
 
 const Login = () => {
-  const Navigate = useNavigate();
+  const { login } = useAuth();
   const [loginData, setLoginData] = useState({
     email: "",
     password: "",
@@ -19,20 +21,14 @@ const Login = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  // On success the auth context updates and PublicOnlyRoute redirects
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (loginData.email.length === 0 || loginData.password.length === 0) {
-      return;
+    try {
+      await login(loginData);
+    } catch (error) {
+      toast.error(getErrorMessage(error));
     }
-    logInApi(loginData)
-      .then((data) => {
-        console.log(data.data.data);
-        localStorage.setItem("mock_interview_token", data.data.data.token);
-        Navigate("/");
-      })
-      .catch((error) => {
-        console.log(error);
-      });
   };
 
   return (
