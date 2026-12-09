@@ -5,6 +5,7 @@ import "./styles/layout.css";
 import "./styles/auth.css";
 import { AuthProvider } from "./context/AuthProvider";
 import Layout from "./components/Layout";
+import ScrollToTop from "./components/ScrollToTop";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PublicOnlyRoute from "./components/PublicOnlyRoute";
 import Login from "./pages/Login";
@@ -12,7 +13,8 @@ import Signup from "./pages/Signup";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import VerifyEmail from "./pages/VerifyEmail";
-import MockWindow from "./pages/MockWindow";
+import InterviewSetup from "./pages/InterviewSetup";
+import InterviewSession from "./pages/InterviewSession";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
@@ -21,6 +23,7 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <ScrollToTop />
         <div className="app-container">
           <div className="background-shapes" aria-hidden="true">
             <div className="shape shape-1"></div>
@@ -39,7 +42,8 @@ function App() {
 
             <Route element={<Layout />}>
               <Route element={<ProtectedRoute />}>
-                <Route index element={<MockWindow />} />
+                <Route index element={<InterviewSetup />} />
+                <Route path="interviews/:id/live" element={<InterviewSession />} />
                 <Route path="dashboard" element={<Dashboard />} />
                 <Route path="profile" element={<Profile />} />
               </Route>
