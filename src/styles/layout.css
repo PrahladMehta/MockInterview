@@ -104,3 +104,12 @@ textarea:focus-visible {
   background-color: var(--card);
   color: var(--foreground);
 }
+
+/* .profile-avatar is defined twice in App.css (48px menu, 120px profile
+   page); pin the menu's size so it never picks up the page's */
+.profile-dropdown .profile-avatar {
+  width: 48px;
+  height: 48px;
+  font-size: 1rem;
+  flex-shrink: 0;
+}

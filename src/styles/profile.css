@@ -1,0 +1,104 @@
+/* Profile page additions */
+
+.profile-page-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.profile-avatar-container {
+  align-items: center;
+}
+
+.profile-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.profile-identity strong {
+  font-size: 1.25rem;
+}
+
+.profile-identity span,
+.profile-identity small {
+  opacity: 0.7;
+}
+
+.form-group input:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.profile-select {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  background-color: var(--background);
+}
+
+.email-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: #b45309;
+}
+
+.dark-theme .email-status {
+  color: #fbbf24;
+}
+
+.email-status.verified {
+  color: var(--secondary-dark);
+}
+
+.dark-theme .email-status.verified {
+  color: var(--secondary);
+}
+
+.link-button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--primary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.skills-container {
+  list-style: none;
+}
+
+.muted-text {
+  font-size: 0.9rem;
+  opacity: 0.65;
+}
+
+.form-actions {
+  gap: 0.75rem;
+}
+
+.save-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.reset-button {
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  cursor: pointer;
+}
