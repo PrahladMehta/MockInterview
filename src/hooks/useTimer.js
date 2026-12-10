@@ -17,15 +17,20 @@ export function useTimer(durationSeconds, { onExpire } = {}) {
 
   useEffect(() => {
     if (!running) return undefined;
-    const tick = () => {
+    let expired = false;
+    const id = setInterval(() => {
+      if (expired) return;
       const left = Math.max(0, Math.ceil((endAtRef.current - Date.now()) / 1000));
       setRemaining(left);
       if (left === 0) {
+        // Stop here rather than waiting for the re-render, so ticks that
+        // run before React updates cannot fire onExpire again
+        expired = true;
+        clearInterval(id);
         setRunning(false);
         onExpireRef.current?.();
       }
-    };
-    const id = setInterval(tick, 250);
+    }, 250);
     return () => clearInterval(id);
   }, [running]);
 

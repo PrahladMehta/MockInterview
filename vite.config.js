@@ -13,5 +13,9 @@ export default defineConfig(({ mode }) => {
         "/api": env.VITE_API_PROXY_TARGET || "http://localhost:5000",
       },
     },
+    test: {
+      environment: "jsdom",
+      include: ["src/**/*.test.{js,jsx}"],
+    },
   };
 });
