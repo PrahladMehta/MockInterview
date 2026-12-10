@@ -15,6 +15,7 @@ import ResetPassword from "./pages/ResetPassword";
 import VerifyEmail from "./pages/VerifyEmail";
 import InterviewSetup from "./pages/InterviewSetup";
 import InterviewSession from "./pages/InterviewSession";
+import Results from "./pages/Results";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
@@ -44,6 +45,7 @@ function App() {
               <Route element={<ProtectedRoute />}>
                 <Route index element={<InterviewSetup />} />
                 <Route path="interviews/:id/live" element={<InterviewSession />} />
+                <Route path="interviews/:id" element={<Results />} />
                 <Route path="dashboard" element={<Dashboard />} />
                 <Route path="profile" element={<Profile />} />
               </Route>

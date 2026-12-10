@@ -39,3 +39,10 @@ export const formatDateTime = (value) =>
         minute: "2-digit",
       })
     : "—";
+
+/** Local calendar date as YYYY-MM-DD (toISOString would give the UTC date). */
+export const localDateStamp = (value = new Date()) => {
+  const d = new Date(value);
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
