@@ -91,3 +91,16 @@ textarea:focus-visible {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Selects: give them a visible box and readable options in both themes */
+.filter-select {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--card);
+}
+
+.filter-select option {
+  background-color: var(--card);
+  color: var(--foreground);
+}

@@ -36,8 +36,8 @@ export function interviewToText(interview) {
   return lines.filter((line, i, all) => !(line === "" && all[i - 1] === "")).join("\n");
 }
 
-export function downloadText(filename, text) {
-  const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+export function downloadText(filename, text, type = "text/plain") {
+  const url = URL.createObjectURL(new Blob([text], { type: `${type};charset=utf-8` }));
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
