@@ -22,6 +22,7 @@ import { getInterview, submitInterview } from "../api/interviews";
 import { getErrorMessage } from "../api/client";
 import FullPageLoader from "../components/FullPageLoader";
 import ScoreRing from "../components/ScoreRing";
+import Celebration from "../components/illustrations/Celebration";
 import { INTERVIEW_TYPES, typeLabel } from "../constants/interview";
 import { capitalize, formatDateTime, formatDuration, localDateStamp } from "../utils/format";
 import { scoreColor } from "../utils/score";
@@ -139,7 +140,10 @@ function ResultsView({ interview }) {
   return (
     <div className="results-container">
       <section className="results-hero">
-        <ScoreRing score={interview.score} />
+        <div className="score-ring-wrap">
+          <ScoreRing score={interview.score} />
+          {interview.score >= 80 && <Celebration />}
+        </div>
         <div className="results-hero-text">
           <p className="results-kicker">
             <TypeIcon size={16} /> {typeLabel(interview.interviewType)} interview

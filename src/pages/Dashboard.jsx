@@ -22,6 +22,7 @@ import ConfirmModal from "../components/ConfirmModal";
 import FullPageLoader from "../components/FullPageLoader";
 import ScoreTrendChart from "../components/charts/ScoreTrendChart";
 import TypeAverageBars from "../components/charts/TypeAverageBars";
+import EmptyStateArt from "../components/illustrations/EmptyStateArt";
 import { INTERVIEW_TYPES, TYPE_KEYS, typeLabel } from "../constants/interview";
 import { formatDate, formatDuration, localDateStamp } from "../utils/format";
 import { scoreColor } from "../utils/score";
@@ -173,7 +174,7 @@ export default function Dashboard() {
 
       {!hasAnyInterview ? (
         <div className="dashboard-content empty-dashboard">
-          <BarChart2 size={40} />
+          <EmptyStateArt variant="chart" />
           <h3>No interviews yet</h3>
           <p>Complete your first mock interview to see your scores and progress here.</p>
           <Link to="/" className="add-button">

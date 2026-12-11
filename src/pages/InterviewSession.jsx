@@ -22,6 +22,7 @@ import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useTimer } from "../hooks/useTimer";
 import ConfirmModal from "../components/ConfirmModal";
 import CodeEditor from "../components/interview/CodeEditor";
+import VoiceWave from "../components/illustrations/VoiceWave";
 import FullPageLoader from "../components/FullPageLoader";
 import { INTERVIEW_TIPS, INTERVIEW_TYPES } from "../constants/interview";
 import { formatClock } from "../utils/format";
@@ -338,13 +339,7 @@ function InterviewSession({ initial }) {
           <div className="transcript-container">
             <div className="transcript-header">
               <h3>{isCoding ? "Your Solution" : "Your Answer"}</h3>
-              {recognition.listening && (
-                <div className="listening-indicator" aria-label="Listening">
-                  <div className="listening-dot"></div>
-                  <div className="listening-dot"></div>
-                  <div className="listening-dot"></div>
-                </div>
-              )}
+              {recognition.listening && <VoiceWave label="Recording" />}
               {!isCoding && (
                 <div className="mode-toggle" role="radiogroup" aria-label="Answer mode">
                   <button

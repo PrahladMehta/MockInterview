@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import { useAuth } from "../context/useAuth";
 import { getErrorMessage } from "../api/client";
 import { AuthHeader, SubmitButton } from "../components/AuthCard";
+import InterviewIllustration from "../components/illustrations/InterviewIllustration";
 
 const FEATURES = [
   {
@@ -118,6 +119,7 @@ const Login = () => {
       </div>
 
       <div className="auth-features">
+        <InterviewIllustration className="auth-art" />
         {FEATURES.map(({ icon: Icon, title, text }) => (
           <div className="feature-card" key={title}>
             <div className="feature-icon">

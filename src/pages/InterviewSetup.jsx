@@ -1,14 +1,17 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
+  Award,
   Calendar,
   ChevronDown,
   ChevronUp,
+  CircleCheck,
   Gauge,
   Info,
   Layers,
   ListOrdered,
   MessageSquare,
+  Mic,
   Play,
   PlayCircle,
   Sparkles,
@@ -23,6 +26,7 @@ import { getErrorMessage } from "../api/client";
 import { useAuth } from "../context/useAuth";
 import { isSpeechRecognitionSupported } from "../hooks/useSpeechRecognition";
 import ConfirmModal from "../components/ConfirmModal";
+import InterviewIllustration from "../components/illustrations/InterviewIllustration";
 import {
   DIFFICULTIES,
   EXPERIENCE_LEVELS,
@@ -135,10 +139,33 @@ export default function InterviewSetup() {
   return (
     <div className="mock-interview-container">
       <div className="setup-section">
-        <div className="welcome-message">
-          <h2>Welcome{user?.name ? `, ${user.name.split(" ")[0]}` : ""}</h2>
-          <p>Practice makes perfect. Choose an interview type below to begin your session.</p>
-        </div>
+        <section className="setup-hero">
+          <div>
+            <span className="eyebrow">
+              <Sparkles size={14} /> Your AI interview coach
+            </span>
+            <h2>
+              {user?.name ? `${user.name.split(" ")[0]}, ready` : "Ready"} for your{" "}
+              <span className="gradient-text">next interview?</span>
+            </h2>
+            <p>
+              Pick a format, answer out loud or by typing, and get a score with feedback and a model
+              answer for every question.
+            </p>
+            <ul className="hero-points">
+              <li>
+                <Mic size={15} /> Voice or typed answers
+              </li>
+              <li>
+                <MessageSquare size={15} /> Real follow-up questions
+              </li>
+              <li>
+                <Award size={15} /> Scored with model answers
+              </li>
+            </ul>
+          </div>
+          <InterviewIllustration className="setup-hero-art" />
+        </section>
 
         {unfinished.length > 0 && (
           <div className="category-selector resume-panel">
@@ -179,33 +206,30 @@ export default function InterviewSetup() {
         )}
 
         <div className="category-selector">
-          <h3>Select Interview Type</h3>
-          <div className="category-options" role="radiogroup" aria-label="Interview type">
+          <h3>Choose your interview</h3>
+          <div className="type-grid" role="radiogroup" aria-label="Interview type">
             {TYPE_KEYS.map((key) => {
-              const { icon: Icon, label } = INTERVIEW_TYPES[key];
+              const { icon: Icon, label, description } = INTERVIEW_TYPES[key];
+              const active = type === key;
               return (
                 <button
                   key={key}
                   role="radio"
-                  aria-checked={type === key}
-                  className={type === key ? "active" : ""}
+                  aria-checked={active}
+                  className={`type-card ${active ? "active" : ""}`}
                   onClick={() => chooseType(key)}
                 >
-                  <Icon size={20} />
-                  <span>{label}</span>
+                  <span className="type-card-icon">
+                    <Icon size={20} />
+                  </span>
+                  <span className="type-card-text">
+                    <strong>{label}</strong>
+                    <small>{description}</small>
+                  </span>
+                  {active && <CircleCheck size={18} className="type-card-check" />}
                 </button>
               );
             })}
-          </div>
-
-          <div className="category-description">
-            <div className="category-icon">
-              <config.icon size={20} />
-            </div>
-            <div className="category-text">
-              <h4>{config.label} Interview</h4>
-              <p>{config.description}</p>
-            </div>
           </div>
 
           <div className="selection-container">

@@ -16,6 +16,7 @@ import { useAuth } from "../context/useAuth";
 import { getErrorMessage } from "../api/client";
 import { AuthHeader, SubmitButton } from "../components/AuthCard";
 import PasswordStrength from "../components/PasswordStrength";
+import InterviewIllustration from "../components/illustrations/InterviewIllustration";
 
 const BENEFITS = [
   {
@@ -185,6 +186,7 @@ const Signup = () => {
       </div>
 
       <div className="auth-benefits">
+        <InterviewIllustration className="auth-art" />
         <h2>Benefits of joining InterviewPro</h2>
         <ul className="benefits-list">
           {BENEFITS.map(({ icon: Icon, title, text }) => (

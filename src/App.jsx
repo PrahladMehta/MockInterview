@@ -23,6 +23,7 @@ import AnimatedBackground from "./components/AnimatedBackground";
 // Theme last: its tokens and surfaces override the page stylesheets above
 import "./styles/backdrop.css";
 import "./styles/header.css";
+import "./styles/illustrations.css";
 import "./styles/theme.css";
 
 function App() {

@@ -7,8 +7,7 @@ export const INTERVIEW_TYPES = {
     needsRole: false,
     defaultCount: 5,
     defaultTime: 120,
-    description:
-      "Standard interview questions to assess your background, goals, and fit for the role.",
+    description: "Background, motivation, goals and fit for the role.",
   },
   behavioral: {
     label: "Behavioral",
@@ -16,8 +15,7 @@ export const INTERVIEW_TYPES = {
     needsRole: false,
     defaultCount: 5,
     defaultTime: 120,
-    description:
-      "Questions about past experiences to evaluate your soft skills. Answer with the STAR method.",
+    description: "Real situations from your past, answered with STAR.",
   },
   technical: {
     label: "Technical",
@@ -25,7 +23,7 @@ export const INTERVIEW_TYPES = {
     needsRole: true,
     defaultCount: 10,
     defaultTime: 120,
-    description: "Questions on concepts, problem-solving and practical skills for your role.",
+    description: "Concepts and practical skills for your role and level.",
   },
   coding: {
     label: "Coding",
@@ -33,7 +31,7 @@ export const INTERVIEW_TYPES = {
     needsRole: true,
     defaultCount: 3,
     defaultTime: 900,
-    description: "Short coding problems. Write your solution in the editor; it is reviewed by AI.",
+    description: "Short problems solved in a code editor, reviewed by AI.",
   },
 };
 
