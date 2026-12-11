@@ -14,14 +14,34 @@
   flex-shrink: 0;
 }
 
-.profile-avatar-container {
-  align-items: center;
+/* The card gets its border from the shared glass style but no padding */
+.profile-avatar-section {
+  padding: 2rem 1.5rem;
 }
 
+.profile-avatar-container {
+  align-items: center;
+  min-width: 0;
+}
+
+/* Centre the name and email under the avatar */
 .profile-identity {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  align-items: center;
+  gap: 0.25rem;
+  text-align: center;
+  min-width: 0;
+}
+
+.profile-identity span {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .profile-avatar-section {
+    padding: 1.5rem 1rem;
+  }
 }
 
 .profile-identity strong {
