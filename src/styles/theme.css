@@ -1,0 +1,600 @@
+/*
+ * InterviewPro "Lagoon" theme: deep teal and ocean blue with a saffron spark,
+ * glassy surfaces over an animated aurora backdrop. Loaded after every other
+ * stylesheet, so these tokens and surface rules win.
+ *
+ * Colour notes (checked with the dataviz palette validator):
+ *  - --chart-series and the --score-* band colours pass the lightness,
+ *    chroma, colour-blind separation and contrast checks on each theme's card.
+ *  - --primary is the text/link colour (>= 4.5:1 on cards); fills use
+ *    --brand-gradient with --on-primary text.
+ */
+
+:root {
+  --background: #f2f7f6;
+  --foreground: #0b2228;
+  --card: #ffffff;
+  --card-foreground: #0b2228;
+  --muted: #5b7378;
+  --border: #d6e4e1;
+  --input: #d6e4e1;
+  --input-bg: #f7fbfa;
+
+  --primary: #0f766e;
+  --primary-light: #14b8a6;
+  --primary-dark: #115e59;
+  --on-primary: #ffffff;
+  --secondary: #15803d;
+  --secondary-light: #22c55e;
+  --secondary-dark: #166534;
+  --accent: #d63447;
+  --saffron: #f59e0b;
+  --saffron-ink: #6b3f00;
+  --ring: rgba(13, 148, 136, 0.32);
+
+  --brand-gradient: linear-gradient(135deg, #0f766e 0%, #0e7490 52%, #1d4ed8 100%);
+  --brand-text-gradient: linear-gradient(120deg, #0f766e 0%, #0e7490 45%, #1d4ed8 100%);
+  --brand-glow: 0 10px 30px -10px rgba(14, 116, 144, 0.55);
+
+  --chart-series: #0d9488;
+  --score-excellent: #15803d;
+  --score-good: #0369a1;
+  --score-fair: #ca8a04;
+  --score-bad: #dc2626;
+
+  --glass: rgba(255, 255, 255, 0.78);
+  --glass-strong: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(15, 118, 110, 0.14);
+  --shadow-sm: 0 2px 8px -2px rgba(11, 34, 40, 0.08);
+  --shadow: 0 18px 40px -22px rgba(11, 34, 40, 0.28);
+
+  --aurora-1: rgba(20, 184, 166, 0.34);
+  --aurora-2: rgba(245, 158, 11, 0.24);
+  --aurora-3: rgba(14, 165, 233, 0.26);
+  --aurora-4: rgba(99, 102, 241, 0.14);
+  --dot-color: rgba(11, 34, 40, 0.09);
+  --wave-a: rgba(20, 184, 166, 0.12);
+  --wave-b: rgba(14, 116, 144, 0.1);
+
+  --radius: 0.875rem;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Sora", var(--font-sans);
+
+  color-scheme: light;
+}
+
+body.dark-theme,
+.dark-theme {
+  --background: #061319;
+  --foreground: #e2f1ef;
+  --card: #0c1d26;
+  --card-foreground: #e2f1ef;
+  --muted: #8fa9ad;
+  --border: #1b3542;
+  --input: #1b3542;
+  --input-bg: #0a1820;
+
+  --primary: #2dd4bf;
+  --primary-light: #5eead4;
+  --primary-dark: #14b8a6;
+  --on-primary: #04221f;
+  --secondary: #21b35a;
+  --secondary-light: #4ade80;
+  --secondary-dark: #15803d;
+  --accent: #e11d48;
+  --saffron: #fbbf24;
+  --saffron-ink: #2b1a00;
+  --ring: rgba(45, 212, 191, 0.35);
+
+  --brand-gradient: linear-gradient(135deg, #2dd4bf 0%, #38bdf8 58%, #818cf8 100%);
+  --brand-text-gradient: linear-gradient(120deg, #5eead4 0%, #38bdf8 50%, #a5b4fc 100%);
+  --brand-glow: 0 10px 34px -10px rgba(45, 212, 191, 0.45);
+
+  --chart-series: #2bb5a6;
+  --score-excellent: #21b35a;
+  --score-good: #3b9ef5;
+  --score-fair: #cf8a12;
+  --score-bad: #ef4f6a;
+
+  --glass: rgba(12, 29, 38, 0.72);
+  --glass-strong: rgba(12, 29, 38, 0.88);
+  --glass-border: rgba(45, 212, 191, 0.14);
+  --shadow-sm: 0 2px 10px -2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 22px 48px -24px rgba(0, 0, 0, 0.75);
+
+  --aurora-1: rgba(45, 212, 191, 0.26);
+  --aurora-2: rgba(245, 158, 11, 0.14);
+  --aurora-3: rgba(56, 189, 248, 0.22);
+  --aurora-4: rgba(129, 140, 248, 0.2);
+  --dot-color: rgba(226, 241, 239, 0.07);
+  --wave-a: rgba(45, 212, 191, 0.08);
+  --wave-b: rgba(56, 189, 248, 0.07);
+
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+.stat-value,
+.counter-number,
+.delivery-value,
+.score-ring-label strong {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.app-main {
+  position: relative;
+  padding-top: 1.5rem;
+}
+
+/* Headline gradients */
+.welcome-message h2,
+.dashboard-header h2,
+.profile-header-section h2,
+.gradient-text {
+  background: var(--brand-text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dashboard-header,
+.profile-header-section {
+  text-align: left;
+}
+
+.dashboard-header h2,
+.profile-header-section h2 {
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  font-weight: 700;
+}
+
+.dashboard-header p,
+.profile-header-section p {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* ---------- Glass surfaces ---------- */
+
+.category-selector,
+.question-display,
+.answer-section,
+.stat-card,
+.dashboard-content,
+.insight-card,
+.results-hero,
+.question-result,
+.delivery-stat,
+.auth-card,
+.feature-card,
+.form-section,
+.profile-avatar-section,
+.previous-answers,
+.benefits-list li,
+.modal-content {
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: var(--shadow);
+}
+
+.modal-content,
+.profile-dropdown {
+  background-color: var(--glass-strong);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+.category-selector:hover {
+  transform: none;
+  box-shadow: var(--shadow);
+}
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -30% -60% auto;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--primary) 16%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.stat-card:hover,
+.feature-card:hover,
+.question-result:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+.stat-icon,
+.feature-icon,
+.benefit-icon,
+.category-icon {
+  background: var(--brand-gradient);
+  color: var(--on-primary);
+  box-shadow: var(--brand-glow);
+  border-radius: 14px;
+}
+
+.stat-content h3 {
+  color: var(--muted);
+  opacity: 1;
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+
+.progress-up .stat-icon {
+  background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+  color: #04220f;
+}
+
+.progress-down .stat-icon {
+  background: linear-gradient(135deg, #dc2626, #f87171);
+  color: #fff;
+}
+
+/* ---------- Buttons ---------- */
+
+.add-button,
+.start-button,
+.auth-button,
+.save-button,
+.next-button,
+.add-skill-button,
+.avatar-button-round,
+.avatar-button,
+.profile-avatar,
+.profile-page-avatar,
+.logo-icon {
+  background: var(--brand-gradient);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  color: var(--on-primary);
+  border: none;
+  box-shadow: var(--brand-glow);
+  transition:
+    background-position 0.5s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.add-button:hover,
+.start-button:hover,
+.auth-button:hover,
+.save-button:hover,
+.next-button:hover,
+.add-skill-button:hover,
+.avatar-button-round:hover {
+  background: var(--brand-gradient);
+  background-size: 160% 160%;
+  background-position: 100% 50%;
+  color: var(--on-primary);
+  transform: translateY(-1px);
+}
+
+.start-button:disabled:hover,
+.save-button:disabled:hover,
+.auth-button:disabled:hover {
+  transform: none;
+}
+
+.next-button.submit-button {
+  background: linear-gradient(135deg, var(--secondary-dark), var(--secondary));
+  color: #ffffff;
+}
+
+.record-button {
+  background: linear-gradient(135deg, var(--accent), #f97316);
+  color: #ffffff;
+  box-shadow: 0 10px 26px -12px rgba(214, 52, 71, 0.7);
+}
+
+.record-button.recording {
+  animation: record-pulse 1.6s ease-out infinite;
+}
+
+@keyframes record-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 16px transparent;
+  }
+}
+
+.login-button,
+.icon-button,
+.secondary-button,
+.repeat-button,
+.view-button,
+.action-button,
+.model-answer-toggle {
+  border-radius: 999px;
+}
+
+.action-button {
+  background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.action-button:hover {
+  background-color: color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+/* Selected chips, tabs and type cards */
+.category-options button.active,
+.selection-options button.active,
+.segmented button.active,
+.mode-toggle button.active {
+  background: var(--brand-gradient);
+  color: var(--on-primary);
+  border-color: transparent;
+}
+
+.selection-options button,
+.segmented button,
+.mode-toggle button {
+  border-radius: 999px;
+}
+
+.segmented,
+.mode-toggle {
+  border-radius: 999px;
+  padding: 3px;
+  gap: 3px;
+  background: var(--input-bg);
+}
+
+.segmented button + button {
+  border-left: none;
+}
+
+/* ---------- Inputs ---------- */
+
+.form-group input,
+.form-group textarea,
+.setup-input,
+.form-field textarea,
+.skill-input-group input,
+.transcript-box,
+.profile-select {
+  background-color: var(--input-bg);
+  border-radius: var(--radius);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.setup-input:focus,
+.form-field textarea:focus,
+.skill-input-group input:focus,
+.answer-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+/* ---------- Interview pieces ---------- */
+
+.interview-tip {
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--saffron) 16%, transparent),
+    color-mix(in srgb, var(--saffron) 4%, transparent)
+  );
+  border-left-color: var(--saffron);
+}
+
+.tip-icon {
+  background: var(--saffron);
+  color: var(--saffron-ink);
+}
+
+.question-display {
+  position: relative;
+  overflow: hidden;
+}
+
+/* A slow light sweep across the question card */
+.question-display::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    color-mix(in srgb, var(--primary) 7%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  animation: card-sheen 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes card-sheen {
+  0%,
+  100% {
+    background-position: 120% 0;
+  }
+  50% {
+    background-position: -20% 0;
+  }
+}
+
+.counter-number {
+  background: var(--brand-text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.progress-bar {
+  background-color: color-mix(in srgb, var(--foreground) 8%, transparent);
+  height: 8px;
+  border-radius: 999px;
+}
+
+.progress {
+  background: var(--brand-gradient);
+  border-radius: 999px;
+}
+
+.timer-display.time-up .progress {
+  background: var(--accent);
+}
+
+.followup-badge {
+  background-color: color-mix(in srgb, var(--saffron) 22%, transparent);
+  color: var(--foreground);
+}
+
+.score-bar {
+  background-color: color-mix(in srgb, var(--foreground) 8%, transparent);
+  border-radius: 999px;
+}
+
+.score-fill {
+  border-radius: 999px;
+}
+
+/* Text keeps the text colour; the band colour marks the border */
+.score-pill {
+  color: var(--foreground);
+  background-color: color-mix(in srgb, var(--score-color) 12%, transparent);
+}
+
+.question-number {
+  background: var(--brand-gradient);
+  color: var(--on-primary);
+}
+
+.model-answer {
+  border-left-color: var(--primary);
+  background-color: color-mix(in srgb, var(--primary) 7%, transparent);
+}
+
+/* ---------- Dashboard & tables ---------- */
+
+.table-row:hover {
+  background-color: color-mix(in srgb, var(--primary) 5%, transparent);
+}
+
+.category-badge.general {
+  background-color: color-mix(in srgb, #ec4899 14%, transparent);
+  color: var(--foreground);
+}
+
+.category-badge.behavioral {
+  background-color: color-mix(in srgb, var(--secondary) 16%, transparent);
+  color: var(--foreground);
+}
+
+.category-badge.technical {
+  background-color: color-mix(in srgb, var(--primary) 16%, transparent);
+  color: var(--foreground);
+}
+
+.category-badge.coding,
+.dark-theme .category-badge.coding {
+  background-color: color-mix(in srgb, var(--saffron) 20%, transparent);
+  color: var(--foreground);
+}
+
+.chart-line {
+  stroke: var(--chart-series);
+}
+
+.chart-area {
+  fill: var(--chart-series);
+}
+
+.chart-dot {
+  fill: var(--chart-series);
+}
+
+.type-bar-fill {
+  background: var(--chart-series);
+}
+
+.type-bar-row:hover .type-bar-fill {
+  background: color-mix(in srgb, var(--chart-series) 80%, white);
+}
+
+/* ---------- Auth ---------- */
+
+.benefits-list li {
+  padding: 1rem 1.25rem;
+}
+
+.auth-container {
+  align-items: center;
+  max-width: 1200px;
+}
+
+.auth-features,
+.auth-benefits {
+  justify-content: center;
+}
+
+.feature-card,
+.benefits-list li {
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.auth-link,
+.forgot-password,
+.terms-link {
+  color: var(--primary);
+}
+
+/* ---------- Motion preferences ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

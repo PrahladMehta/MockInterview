@@ -19,6 +19,10 @@ import Results from "./pages/Results";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
+import AnimatedBackground from "./components/AnimatedBackground";
+// Theme last: its tokens and surfaces override the page stylesheets above
+import "./styles/backdrop.css";
+import "./styles/theme.css";
 
 function App() {
   return (
@@ -26,11 +30,7 @@ function App() {
       <BrowserRouter>
         <ScrollToTop />
         <div className="app-container">
-          <div className="background-shapes" aria-hidden="true">
-            <div className="shape shape-1"></div>
-            <div className="shape shape-2"></div>
-            <div className="shape shape-3"></div>
-          </div>
+          <AnimatedBackground />
 
           <Routes>
             <Route element={<PublicOnlyRoute />}>

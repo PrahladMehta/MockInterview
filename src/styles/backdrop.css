@@ -1,0 +1,178 @@
+/* Animated page backdrop (components/AnimatedBackground.jsx) */
+
+.app-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      1200px 600px at 50% -10%,
+      color-mix(in srgb, var(--primary) 8%, transparent),
+      transparent 70%
+    ),
+    var(--background);
+}
+
+/* Soft glows drifting on long loops; only transforms animate, so this stays cheap */
+.aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  will-change: transform;
+}
+
+.aurora-1 {
+  width: 55vmax;
+  height: 55vmax;
+  top: -22vmax;
+  left: -12vmax;
+  background: radial-gradient(circle at center, var(--aurora-1), transparent 65%);
+  animation: aurora-drift-a 34s ease-in-out infinite alternate;
+}
+
+.aurora-2 {
+  width: 42vmax;
+  height: 42vmax;
+  top: -12vmax;
+  right: -14vmax;
+  background: radial-gradient(circle at center, var(--aurora-2), transparent 65%);
+  animation: aurora-drift-b 40s ease-in-out infinite alternate;
+}
+
+.aurora-3 {
+  width: 60vmax;
+  height: 46vmax;
+  bottom: -26vmax;
+  left: 18vw;
+  background: radial-gradient(ellipse at center, var(--aurora-3), transparent 65%);
+  animation: aurora-drift-c 46s ease-in-out infinite alternate;
+}
+
+.aurora-4 {
+  width: 36vmax;
+  height: 36vmax;
+  top: 30vh;
+  left: 55vw;
+  background: radial-gradient(circle at center, var(--aurora-4), transparent 65%);
+  animation: aurora-drift-a 52s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes aurora-drift-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6vw, 4vh, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-3vw, 8vh, 0) scale(0.95);
+  }
+}
+
+@keyframes aurora-drift-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-8vw, 10vh, 0) scale(1.12);
+  }
+}
+
+@keyframes aurora-drift-c {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(10vw, -6vh, 0) scale(1.06);
+  }
+}
+
+/* Dot grid that fades out towards the edges */
+.backdrop-dots {
+  position: absolute;
+  inset: 0;
+  fill: var(--dot-color);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%);
+}
+
+/* Sound-wave ribbons along the bottom edge */
+.backdrop-waves {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 32vh;
+  min-height: 180px;
+}
+
+.wave path {
+  transform-box: fill-box;
+}
+
+.wave {
+  transform-box: fill-box;
+  will-change: transform;
+}
+
+.wave-slow {
+  fill: var(--wave-a);
+  animation: wave-slide 38s linear infinite;
+}
+
+.wave-fast {
+  fill: var(--wave-b);
+  animation: wave-slide 24s linear infinite reverse;
+}
+
+@keyframes wave-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Drifting particles */
+.backdrop-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.backdrop-particles circle {
+  fill: var(--primary);
+  opacity: 0;
+  transform-box: fill-box;
+  animation-name: particle-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes particle-rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.35;
+  }
+  85% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-60vh);
+    opacity: 0;
+  }
+}
+
+/* Printing: no decoration */
+@media print {
+  .app-backdrop {
+    display: none;
+  }
+}

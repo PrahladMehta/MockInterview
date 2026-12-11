@@ -18,7 +18,7 @@
 /* Direction of progress carries an icon and a sign, colour is a backup */
 .progress-up .stat-icon {
   color: var(--secondary-dark);
-  background-color: rgba(16, 185, 129, 0.12);
+  background-color: color-mix(in srgb, var(--secondary) 12%, transparent);
 }
 
 .progress-down .stat-icon {

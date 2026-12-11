@@ -238,7 +238,7 @@
   margin-top: 0.5rem;
   padding: 0.25rem 1rem 1rem;
   border-left: 3px solid var(--secondary);
-  background-color: rgba(16, 185, 129, 0.06);
+  background-color: color-mix(in srgb, var(--secondary) 6%, transparent);
   border-radius: 0 var(--radius) var(--radius) 0;
   white-space: pre-wrap;
 }
