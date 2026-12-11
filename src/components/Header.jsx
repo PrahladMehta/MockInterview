@@ -1,10 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { BarChart, Home, LogIn, LogOut, Moon, Plus, Settings, Sun, User } from "lucide-react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { BarChart2, LogIn, LogOut, Mic, Moon, Sun, User, UserPlus } from "lucide-react";
 import toast from "react-hot-toast";
 import { useAuth } from "../context/useAuth";
 import { useTheme } from "../hooks/useTheme";
 import { initials } from "../utils/format";
+import Logo from "./Logo";
+
+const NAV = [
+  { to: "/", label: "Practice", icon: Mic, match: (p) => p === "/" || p.startsWith("/interviews") },
+  { to: "/dashboard", label: "Dashboard", icon: BarChart2, match: (p) => p === "/dashboard" },
+  { to: "/profile", label: "Profile", icon: User, match: (p) => p === "/profile" },
+];
 
 export default function Header() {
   const { user, logout } = useAuth();
@@ -38,106 +45,88 @@ export default function Header() {
   };
 
   return (
-    <header className="interview-header">
-      <div className="header-content">
-        <Link to="/" className="logo logo-link">
-          <div className="logo-icon">AI</div>
-          <h1>InterviewPro</h1>
+    <header className="topbar">
+      <div className="topbar-inner">
+        <Link to="/" className="brand-link" aria-label="InterviewPro home">
+          <Logo size={34} />
         </Link>
-        <p>Advanced AI-powered interview practice platform</p>
-      </div>
 
-      <div className="header-actions" ref={menuRef}>
-        <button
-          className="action-icon-button"
-          onClick={toggle}
-          aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-          title={dark ? "Light theme" : "Dark theme"}
-        >
-          {dark ? <Sun size={20} /> : <Moon size={20} />}
-        </button>
-
-        {user ? (
-          <button
-            className="action-icon-button avatar-button-round"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-haspopup="menu"
-            aria-expanded={menuOpen}
-            aria-label="Account menu"
-          >
-            {initials(user.name) || <User size={20} />}
-          </button>
-        ) : (
-          <Link to="/login" className="login-button">
-            <LogIn size={18} />
-            <span>Sign In</span>
-          </Link>
+        {user && (
+          <nav className="topnav" aria-label="Main">
+            {NAV.map(({ to, label, icon: Icon, match }) => (
+              <NavLink
+                key={to}
+                to={to}
+                className={() => (match(location.pathname) ? "active" : "")}
+                aria-current={match(location.pathname) ? "page" : undefined}
+              >
+                <Icon size={16} />
+                <span>{label}</span>
+              </NavLink>
+            ))}
+          </nav>
         )}
 
-        {menuOpen && user && (
-          <div className="profile-dropdown" role="menu">
-            <div className="profile-header">
-              <div className="profile-avatar">{initials(user.name)}</div>
-              <div className="profile-info">
-                <h4>{user.name}</h4>
-                <p>{user.email}</p>
+        <div className="header-actions" ref={menuRef}>
+          <button
+            className="action-icon-button"
+            onClick={toggle}
+            aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+            title={dark ? "Light theme" : "Dark theme"}
+          >
+            {dark ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+
+          {user ? (
+            <button
+              className="action-icon-button avatar-button-round"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-haspopup="menu"
+              aria-expanded={menuOpen}
+              aria-label="Account menu"
+            >
+              {initials(user.name) || <User size={18} />}
+            </button>
+          ) : (
+            <>
+              <Link to="/login" className="login-button">
+                <LogIn size={16} />
+                <span>Sign In</span>
+              </Link>
+              <Link to="/signup" className="add-button">
+                <UserPlus size={16} />
+                <span>Sign Up</span>
+              </Link>
+            </>
+          )}
+
+          {menuOpen && user && (
+            <div className="profile-dropdown" role="menu">
+              <div className="profile-header">
+                <div className="profile-avatar">{initials(user.name)}</div>
+                <div className="profile-info">
+                  <h4>{user.name}</h4>
+                  <p>{user.email}</p>
+                </div>
+              </div>
+              <div className="profile-menu">
+                {NAV.map(({ to, label, icon: Icon }) => (
+                  <Link key={to} to={to} className="profile-menu-item" role="menuitem">
+                    <Icon size={16} />
+                    <span>{label}</span>
+                  </Link>
+                ))}
+              </div>
+              <div className="profile-footer">
+                <button className="profile-menu-item menu-button" onClick={signOut} role="menuitem">
+                  <LogOut size={16} />
+                  <span>Sign Out</span>
+                </button>
               </div>
             </div>
-            <div className="profile-menu">
-              <Link to="/" className="profile-menu-item" role="menuitem">
-                <Home size={16} />
-                <span>New Interview</span>
-              </Link>
-              <Link to="/dashboard" className="profile-menu-item" role="menuitem">
-                <BarChart size={16} />
-                <span>Dashboard</span>
-              </Link>
-              <Link to="/profile" className="profile-menu-item" role="menuitem">
-                <Settings size={16} />
-                <span>Edit Profile</span>
-              </Link>
-            </div>
-            <div className="profile-footer">
-              <button className="profile-menu-item menu-button" onClick={signOut} role="menuitem">
-                <LogOut size={16} />
-                <span>Sign Out</span>
-              </button>
-            </div>
-          </div>
-        )}
-
-        <NavButton signedIn={Boolean(user)} pathname={location.pathname} />
+          )}
+        </div>
       </div>
     </header>
-  );
-}
-
-function NavButton({ signedIn, pathname }) {
-  if (!signedIn) {
-    return (
-      <Link to="/signup" className="add-button">
-        <User size={20} />
-        <span>Sign Up</span>
-      </Link>
-    );
-  }
-
-  // No shortcut while an interview is in progress
-  if (pathname.endsWith("/live")) return null;
-
-  if (pathname === "/") {
-    return (
-      <Link to="/dashboard" className="add-button">
-        <BarChart size={20} />
-        <span>View Dashboard</span>
-      </Link>
-    );
-  }
-
-  return (
-    <Link to="/" className="add-button">
-      <Plus size={20} />
-      <span>New Interview</span>
-    </Link>
   );
 }

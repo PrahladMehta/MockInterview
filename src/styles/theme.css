@@ -170,6 +170,8 @@ h4,
 .profile-header-section p {
   color: var(--muted);
   opacity: 1;
+  max-width: none;
+  margin: 0.35rem 0 0;
 }
 
 /* ---------- Glass surfaces ---------- */

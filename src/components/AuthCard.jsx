@@ -1,10 +1,14 @@
+import { LogoMark } from "./Logo";
+
 /** The logo and subtitle shared by every sign-in related page. */
 export function AuthHeader({ subtitle }) {
   return (
     <div className="auth-header">
       <div className="auth-logo">
-        <div className="logo-icon">AI</div>
-        <h1>InterviewPro</h1>
+        <LogoMark size={46} />
+        <h1 className="brand-name">
+          Interview<span className="brand-accent">Pro</span>
+        </h1>
       </div>
       <p>{subtitle}</p>
     </div>
