@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { cleanForSpeech, rankVoices, splitForSpeech, voiceLabel } from "./speechText";
+import {
+  CLAUSE_PAUSE_MS,
+  SENTENCE_PAUSE_MS,
+  cleanForSpeech,
+  rankVoices,
+  toPhrases,
+  voiceLabel,
+} from "./speechText";
 
 const v = (name, lang, extra = {}) => ({
   name,
@@ -53,18 +60,28 @@ describe("cleanForSpeech", () => {
   });
 });
 
-describe("splitForSpeech", () => {
-  it("keeps short text as one chunk", () => {
-    expect(splitForSpeech("Tell me about yourself.")).toEqual(["Tell me about yourself."]);
+describe("toPhrases", () => {
+  it("pauses after clauses and sentences but not after the last phrase", () => {
+    expect(toPhrases("In React, how do you memoise a value? Give an example.")).toEqual([
+      { text: "In React,", pauseMs: CLAUSE_PAUSE_MS },
+      { text: "how do you memoise a value?", pauseMs: SENTENCE_PAUSE_MS },
+      { text: "Give an example.", pauseMs: 0 },
+    ]);
   });
 
-  it("splits long text into chunks under the limit without losing words", () => {
+  it("does not split inside names, decimals or numbers", () => {
+    expect(toPhrases("Why use Node.js 3.5 for 1,000 users?")).toEqual([
+      { text: "Why use Node.js 3.5 for 1,000 users?", pauseMs: 0 },
+    ]);
+  });
+
+  it("breaks over-long phrases at spaces without losing words", () => {
     const text =
-      "Describe a time you disagreed with a teammate. How did you handle it, what did you learn, and what would you do differently next time if the same situation came up again in a larger team with tighter deadlines and more stakeholders involved?";
-    const chunks = splitForSpeech(text, 80);
-    expect(chunks.length).toBeGreaterThan(1);
-    chunks.forEach((chunk) => expect(chunk.length).toBeLessThanOrEqual(80));
-    expect(chunks.join(" ").replace(/\s+/g, " ")).toBe(text);
+      "Describe how you would design a rate limiter that works across many servers and survives restarts without losing state or double counting requests";
+    const phrases = toPhrases(text, 50);
+    expect(phrases.length).toBeGreaterThan(1);
+    phrases.forEach((p) => expect(p.text.length).toBeLessThanOrEqual(50));
+    expect(phrases.map((p) => p.text).join(" ")).toBe(text);
   });
 });
 

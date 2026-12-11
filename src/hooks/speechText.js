@@ -49,44 +49,48 @@ export function cleanForSpeech(text) {
   );
 }
 
-/**
- * Splits text into sentence-sized chunks. Chrome's network voices stop after
- * about 15 seconds of speech, so long text is spoken a piece at a time.
- */
-export function splitForSpeech(text, maxLength = 180) {
-  const sentences = text.match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g) || [];
-  const chunks = [];
-  let current = "";
+// Silence, in milliseconds, after each kind of punctuation
+export const SENTENCE_PAUSE_MS = 500;
+export const CLAUSE_PAUSE_MS = 250;
 
-  const push = (piece) => {
-    const trimmed = piece.trim();
-    if (trimmed) chunks.push(trimmed);
+// Punctuation that ends a phrase. It must be followed by a space or the end
+// of the text, so "Node.js", "3.5" and "1,000" are not split.
+const PHRASE_END = /([.!?]+["')\]]*|[,;:\u2014])(?=\s|$)/g;
+
+/**
+ * Splits text into phrases at sentence and clause punctuation, each with the
+ * pause to leave after it. Speaking phrase by phrase also keeps each piece
+ * short; Chrome's network voices stop after about 15 seconds of speech.
+ *
+ * @returns {{ text: string, pauseMs: number }[]}
+ */
+export function toPhrases(text, maxLength = 180) {
+  const phrases = [];
+
+  const add = (piece, pauseMs) => {
+    let rest = piece.trim();
+    if (!rest) return;
+    // Break an over-long phrase at spaces, without pauses inside it
+    while (rest.length > maxLength) {
+      let cut = rest.lastIndexOf(" ", maxLength);
+      if (cut <= 0) cut = maxLength;
+      phrases.push({ text: rest.slice(0, cut).trim(), pauseMs: 0 });
+      rest = rest.slice(cut).trim();
+    }
+    if (rest) phrases.push({ text: rest, pauseMs });
   };
 
-  for (const sentence of sentences) {
-    if (sentence.length > maxLength) {
-      push(current);
-      current = "";
-      // Break an over-long sentence at commas, then at spaces
-      let rest = sentence.trim();
-      while (rest.length > maxLength) {
-        const window = rest.slice(0, maxLength);
-        let cut = Math.max(window.lastIndexOf(", "), window.lastIndexOf("; "));
-        if (cut < maxLength / 3) cut = window.lastIndexOf(" ");
-        if (cut <= 0) cut = maxLength;
-        push(rest.slice(0, cut + 1));
-        rest = rest.slice(cut + 1);
-      }
-      current = rest;
-    } else if ((current + sentence).length > maxLength) {
-      push(current);
-      current = sentence;
-    } else {
-      current += sentence;
-    }
+  let start = 0;
+  for (const match of text.matchAll(PHRASE_END)) {
+    const end = match.index + match[0].length;
+    add(text.slice(start, end), /[.!?]/.test(match[0]) ? SENTENCE_PAUSE_MS : CLAUSE_PAUSE_MS);
+    start = end;
   }
-  push(current);
-  return chunks;
+  add(text.slice(start), 0);
+
+  // Nothing to wait for after the last phrase
+  if (phrases.length > 0) phrases[phrases.length - 1].pauseMs = 0;
+  return phrases;
 }
 
 /** A short label for a voice picker, e.g. "Aria (Natural) · en-US". */

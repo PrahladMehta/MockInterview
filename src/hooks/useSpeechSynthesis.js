@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { speechLanguage } from "./speechLanguage";
-import { cleanForSpeech, rankVoices, splitForSpeech } from "./speechText";
+import { cleanForSpeech, rankVoices, toPhrases } from "./speechText";
 import { getPreference, setPreference } from "../utils/preferences";
 import { fetchSpeech, getSpeechVoices } from "../api/speech";
 
@@ -127,40 +127,54 @@ export function useSpeechSynthesis({ lang = speechLanguage() } = {}) {
         return;
       }
       const synth = window.speechSynthesis;
-      const chunks = splitForSpeech(text);
-      if (chunks.length === 0) {
+      const phrases = toPhrases(text);
+      if (phrases.length === 0) {
         setSpeaking(false);
         return;
       }
+      setSpeaking(true);
+      // Pauses shrink or grow with the chosen pace
+      const pauseScale = NORMAL_PACE / rate;
 
-      const utterances = chunks.map((chunk, i) => {
-        const utterance = new SpeechSynthesisUtterance(chunk);
+      // Speak one phrase, wait for it to end, pause, then speak the next
+      const speakPhrase = (i) => {
+        if (runRef.current !== run) return;
+        if (i >= phrases.length) {
+          setSpeaking(false);
+          return;
+        }
+        const { text: phrase, pauseMs } = phrases[i];
+        const utterance = new SpeechSynthesisUtterance(phrase);
         utterance.lang = voice?.lang || lang;
         utterance.rate = rate;
         if (voice) utterance.voice = voice;
-        if (i === 0) {
-          utterance.onstart = () => {
-            if (runRef.current === run) setSpeaking(true);
-          };
-        }
-        if (i === chunks.length - 1) {
-          utterance.onend = () => {
-            if (runRef.current === run) setSpeaking(false);
-          };
-        }
-        utterance.onerror = (event) => {
-          // "interrupted" comes from our own cancel()
-          if (runRef.current === run && event.error !== "interrupted") setSpeaking(false);
+
+        let finished = false;
+        const next = () => {
+          if (finished || runRef.current !== run) return;
+          finished = true;
+          clearTimeout(timeoutRef.current);
+          timeoutRef.current = setTimeout(() => speakPhrase(i + 1), pauseMs * pauseScale);
         };
-        return utterance;
-      });
-      queueRef.current = utterances;
+        utterance.onend = next;
+        utterance.onerror = (event) => {
+          // "interrupted" and "canceled" come from our own cancel()
+          if (event.error === "interrupted" || event.error === "canceled") return;
+          next();
+        };
+        // Some browsers occasionally never fire "end"; don't stall on it
+        const expectedMs = (1500 + phrase.length * 90) / rate;
+        timeoutRef.current = setTimeout(next, expectedMs * 2);
+
+        queueRef.current = [utterance];
+        synth.speak(utterance);
+      };
 
       // Chrome sometimes drops speech queued in the same tick as cancel()
       timeoutRef.current = setTimeout(() => {
         if (runRef.current !== run) return;
         if (synth.paused) synth.resume();
-        utterances.forEach((utterance) => synth.speak(utterance));
+        speakPhrase(0);
       }, 60);
     },
     [lang, rate, voice]
