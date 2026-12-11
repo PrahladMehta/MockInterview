@@ -22,6 +22,7 @@ import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useTimer } from "../hooks/useTimer";
 import ConfirmModal from "../components/ConfirmModal";
 import CodeEditor from "../components/interview/CodeEditor";
+import VoiceSettings from "../components/interview/VoiceSettings";
 import VoiceWave from "../components/illustrations/VoiceWave";
 import FullPageLoader from "../components/FullPageLoader";
 import { INTERVIEW_TIPS, INTERVIEW_TYPES } from "../constants/interview";
@@ -123,13 +124,23 @@ function InterviewSession({ initial }) {
   // callbacks are kept in a ref so this runs only when the question changes.
   const latest = useRef(null);
   useEffect(() => {
-    latest.current = { speak: speech.speak, startTimer: timer.start, readAloud };
+    latest.current = {
+      speak: speech.speak,
+      prefetch: speech.prefetch,
+      startTimer: timer.start,
+      readAloud,
+      nextQuestion: interview.questions[index + 1]?.question,
+    };
   });
   useEffect(() => {
-    const { speak, startTimer, readAloud: shouldRead } = latest.current;
+    const { speak, prefetch, startTimer, readAloud: shouldRead, nextQuestion } = latest.current;
     questionStartedAtRef.current = Date.now();
     startTimer(interview.timePerQuestion);
-    if (shouldRead) speak(question.question);
+    if (shouldRead) {
+      speak(question.question);
+      // Have the next question's audio ready so it plays without a wait
+      if (nextQuestion) prefetch(nextQuestion);
+    }
   }, [index, question.question, interview.timePerQuestion]);
 
   // Warn before closing the tab with an unsaved answer
@@ -319,6 +330,7 @@ function InterviewSession({ initial }) {
                   <span>Auto-read {readAloud ? "on" : "off"}</span>
                 </button>
               )}
+              <VoiceSettings speech={speech} />
             </div>
           </div>
         </div>

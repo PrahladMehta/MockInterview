@@ -433,9 +433,11 @@ h4,
   color: var(--foreground);
 }
 
+/* Not overflow: hidden, so popovers like the voice picker can extend past the
+   card. z-index keeps them above the answer card that follows. */
 .question-display {
   position: relative;
-  overflow: hidden;
+  z-index: 2;
 }
 
 /* A slow light sweep across the question card */
@@ -443,6 +445,7 @@ h4,
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   background: linear-gradient(
     110deg,
     transparent 30%,
